@@ -1,0 +1,21 @@
+{
+  "classes": [
+    "whole",
+    "broken",
+    "discolored",
+    "foreign_matter"
+  ],
+  "input_size": 128,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "val_accuracy": 0.9656,
+  "val_macro_f1": 0.9552
+}

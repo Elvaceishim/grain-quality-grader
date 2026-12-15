@@ -1,0 +1,202 @@
+@import "./styles/fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-viewport: #0F172A;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --line: #CBD5E1;
+  --line-strong: #64748B;
+
+  /* Tray Blue primary accent: reserved for main actions, active states, slider, and focus rings */
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: #EFF6FF;
+  --accent-border: #93C5FD;
+
+  /* Semantic inspection classes matching OpenCV BGR annotations */
+  --whole: #047857;
+  --whole-swatch: #009900;
+  --whole-bg: #ECFDF5;
+  --whole-border: #6EE7B7;
+
+  --broken: #0369A1;
+  --broken-swatch: #0284C7;
+  --broken-bg: #F0F9FF;
+  --broken-border: #7DD3FC;
+
+  --discolored: #9A3412;
+  --discolored-swatch: #EA580C;
+  --discolored-bg: #FFF7ED;
+  --discolored-border: #FDBA74;
+
+  --foreign: #B91C1C;
+  --foreign-swatch: #DC2626;
+  --foreign-bg: #FEF2F2;
+  --foreign-border: #FCA5A5;
+
+  --warning: #92400E;
+  --warning-bg: #FFFBEB;
+  --warning-border: #D97706;
+
+  --review-ring: #CA8A04;
+  --review-ring-bright: #FACC15;
+  --review-text: #854D0E;
+  --review-bg: #FEFCE8;
+
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #EF4444;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #DBEAFE;
+    color: #0F172A;
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  input[type="range"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"]:not(:disabled),
+  [role="tab"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lab calibration specimen bracket tag — single subject-tied text highlight */
+.specimen-tag {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Range slider calibrated to Tray Blue without gradients */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+}
+
+input[type="range"].lab-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--line);
+  border: 1px solid var(--line-strong);
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.06);
+}
+
+input[type="range"].lab-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--line);
+  border: 1px solid var(--line-strong);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.ui-transition {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

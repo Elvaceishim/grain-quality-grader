@@ -1,0 +1,18 @@
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Heavy local datasets & debug previews (keep models/ and samples/ tracked!)
+data/raw_train/
+data/raw_blind_test/
+data/processed/
+data/debug/
+grain_crops_dataset.zip
+
+# Frontend packages & build output
+frontend/node_modules/
+frontend/dist/
+
+# macOS clutter
+.DS_Store
